@@ -47,10 +47,9 @@ pnpm check         # 整形・lint・型
 定期実行を手元で試すには、開発サーバーが出す
 `POST /cdn-cgi/local/explorer/api/local/scheduled?worker=infixer-rss`（本文 `{"cron":"*/15 * * * *"}`）を呼ぶ。
 
-## 本番に出す（まだ出していない）
+## 本番
 
-1. D1 を作る：`pnpm cf d1 create`（名前 `infixer-rss`）。出てきた ID を `cloudflare.config.ts` の `PRODUCTION_D1_ID` に書く
-2. 表を作る：`pnpm cf d1 migrations apply <ID>`
-3. Cloudflare Access のアプリを `rss.infixer.link` に作り、庭と同じ再利用ポリシー（自分だけ）を付ける。
-   アプリの AUD を `cloudflare.config.ts` の `ACCESS_AUD` に書く（空のままだと常に 403）
-4. `pnpm build && pnpm deploy`（独自ドメイン `rss.infixer.link` と Cron も一緒に設定される）
+- D1：`infixer-rss`（APAC。ID は `cloudflare.config.ts` の `PRODUCTION_D1_ID`）。表を変えたら `pnpm db:migrate:remote`
+- Cloudflare Access：アプリ「infixer.rss」（`rss.infixer.link`）に、庭と同じ再利用ポリシー `owner-only` を付けてある。
+  そのアプリの AUD が `cloudflare.config.ts` の `ACCESS_AUD`（空にすると常に 403）
+- 出す：`pnpm build && pnpm deploy`（独自ドメイン `rss.infixer.link` と Cron も一緒に設定される。`*.workers.dev` には出さない）

@@ -10,7 +10,8 @@
 		"format": "vp fmt",
 		"test": "vp test",
 		"typecheck": "cf workers types && vp check --no-fmt --no-lint",
-		"db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000002 --local"
+		"db:migrate": "cf d1 migrations apply 00000000-0000-4000-8000-000000000002 --local",
+		"db:migrate:remote": "cf d1 migrations apply 5f14d407-60e4-4876-b9df-b2fb83bdf6ad"
 	},
 	"dependencies": {
 		"hono": "^5.0.1",
